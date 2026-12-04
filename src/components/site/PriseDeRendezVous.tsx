@@ -34,6 +34,7 @@ import {
   dureeMinutes,
   formatHeure,
   formatJour,
+  formatJourCourt,
   fuseauVisiteur,
   lienGoogleAgenda,
   memeHeure,
@@ -80,7 +81,8 @@ const textes = {
     joursSuivants: "Jours suivants",
     choixJour: "Jour du rendez-vous",
     choixHeure: "Heure du rendez-vous",
-    autreHeure: (heure: string, lieu: string) => `${heure} ${lieu}`,
+    autreHeure: (heure: string, lieu: string) => `soit ${heure} ${lieu}`,
+    legende: (lieu: string) => `Sous chaque heure : l’heure ${lieu}.`,
     enGuadeloupe: "en Guadeloupe",
     chezVous: (ville: string) => `à ${ville}`,
     etapeCoordonnees: "Vos coordonnées",
@@ -159,7 +161,8 @@ const textes = {
     joursSuivants: "Next days",
     choixJour: "Day",
     choixHeure: "Time",
-    autreHeure: (heure: string, lieu: string) => `${heure} ${lieu}`,
+    autreHeure: (heure: string, lieu: string) => `that’s ${heure} ${lieu}`,
+    legende: (lieu: string) => `Below each time: the time ${lieu}.`,
     enGuadeloupe: "in Guadeloupe",
     chezVous: (ville: string) => `in ${ville}`,
     etapeCoordonnees: "Your details",
@@ -236,6 +239,19 @@ const emailValide = (email: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.t
 /** « lundi 7 décembre » → « Lundi 7 décembre » (sans toucher au mois). */
 const majuscule = (texte: string) => texte.charAt(0).toUpperCase() + texte.slice(1);
 
+/** « en Guadeloupe » ou « à Paris », selon le fuseau. */
+function lieuDe(fuseau: string, t: Textes) {
+  return fuseau === FUSEAU_STUDIO ? t.enGuadeloupe : t.chezVous(nomVille(fuseau));
+}
+
+/** « +1 » si l'autre heure tombe le lendemain, « −1 » si c'est la veille. */
+function ecartJour(date: Date, fuseauBase: string, fuseauAutre: string) {
+  const base = cleJour(date, fuseauBase);
+  const autre = cleJour(date, fuseauAutre);
+  if (autre === base) return "";
+  return autre > base ? " +1" : " −1";
+}
+
 function lireSource() {
   const brute = new URLSearchParams(window.location.search).get("src") ?? "";
   return (
@@ -307,6 +323,7 @@ export function PriseDeRendezVous({ langue }: { langue: Langue }) {
   );
   const fuseauAffiche = decale && !enHeureStudio ? fuseau : FUSEAU_STUDIO;
   const fuseauAutre = fuseauAffiche === FUSEAU_STUDIO ? fuseau : FUSEAU_STUDIO;
+  const lieuAutre = lieuDe(fuseauAutre, t);
 
   const jours = useMemo<Jour[]>(() => {
     const liste: Jour[] = [];
@@ -551,6 +568,9 @@ export function PriseDeRendezVous({ langue }: { langue: Langue }) {
                   </button>
                 ))}
               </div>
+              <span className="basis-full text-white/45" data-testid="rdv-legende">
+                {t.legende(lieuAutre)}
+              </span>
             </div>
           )}
 
@@ -670,21 +690,42 @@ export function PriseDeRendezVous({ langue }: { langue: Langue }) {
                 {jourActif.creneaux.map((creneau) => {
                   const date = new Date(creneau.debut);
                   const actif = choix?.debut === creneau.debut;
+                  const heure = formatHeure(date, fuseauAffiche, langue);
+                  const autre = decale
+                    ? `${formatHeure(date, fuseauAutre, langue)}${ecartJour(date, fuseauAffiche, fuseauAutre)}`
+                    : null;
+                  // Pour les lecteurs d'écran, le jour en toutes lettres plutôt que « +1 ».
+                  const autreLu =
+                    decale && cleJour(date, fuseauAutre) !== cleJour(date, fuseauAffiche)
+                      ? `${formatJourCourt(date, fuseauAutre, langue)}, ${formatHeure(date, fuseauAutre, langue)}`
+                      : autre;
                   return (
                     <button
                       key={creneau.debut}
                       type="button"
                       role="radio"
                       aria-checked={actif}
+                      aria-label={
+                        autreLu ? `${heure}, ${t.autreHeure(autreLu, lieuAutre)}` : undefined
+                      }
                       onClick={() => choisir(creneau)}
-                      className={`min-h-10 rounded-xl border text-sm font-extrabold tabular-nums transition ${
+                      className={`min-h-10 rounded-xl border py-1.5 text-sm font-extrabold leading-tight tabular-nums transition ${
                         actif
                           ? "border-[#54d7c8] bg-[#54d7c8] text-[#0d1715]"
                           : "border-white/12 bg-white/[0.03] text-white/85 hover:border-[#54d7c8]/60"
                       }`}
                       data-testid="rdv-heure"
                     >
-                      {formatHeure(date, fuseauAffiche, langue)}
+                      <span className="block">{heure}</span>
+                      {autre && (
+                        <span
+                          className="block text-[10px] font-semibold opacity-60"
+                          aria-hidden="true"
+                          data-testid="rdv-heure-autre"
+                        >
+                          {autre}
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -915,6 +956,12 @@ function RecapCreneau({
 }) {
   const debut = new Date(creneau.debut);
   const fin = new Date(creneau.fin);
+  // Si l'autre fuseau tombe un autre jour (Asie, Océanie…), on précise le jour.
+  const heureAutre =
+    fuseauAutre &&
+    (cleJour(debut, fuseauAutre) === cleJour(debut, fuseau)
+      ? formatHeure(debut, fuseauAutre, langue)
+      : `${formatJourCourt(debut, fuseauAutre, langue)}, ${formatHeure(debut, fuseauAutre, langue)}`);
   return (
     <div className="mt-2.5 flex items-center justify-between gap-3 rounded-xl border border-[#54d7c8]/30 bg-[#54d7c8]/[0.07] px-3.5 py-2.5">
       <p className="text-[13px] leading-snug" data-testid="rdv-recap">
@@ -923,12 +970,10 @@ function RecapCreneau({
           {" "}
           · {formatHeure(debut, fuseau, langue)}–{formatHeure(fin, fuseau, langue)}
         </span>
-        {fuseauAutre && (
-          <span className="block text-[11px] text-white/55">
-            {t.autreHeure(
-              formatHeure(debut, fuseauAutre, langue),
-              fuseauAutre === FUSEAU_STUDIO ? t.enGuadeloupe : t.chezVous(nomVille(fuseauAutre)),
-            )}
+        {fuseauAutre && heureAutre && (
+          <span className="block text-[11px] text-white/55" data-testid="rdv-recap-autre">
+            {majuscule(t.heureDe(fuseau === FUSEAU_STUDIO ? t.guadeloupe : nomVille(fuseau)))} ·{" "}
+            {t.autreHeure(heureAutre, lieuDe(fuseauAutre, t))}
           </span>
         )}
       </p>

@@ -1,5 +1,7 @@
 import type { FaqItem } from "@/components/site/FaqSection";
+import type { Langue } from "@/lib/langue";
 import {
+  prestationPour,
   questionDelai,
   questionDomaine,
   questionModifier,
@@ -480,12 +482,454 @@ export const landingPages = {
   },
 } satisfies Record<string, LandingPage>;
 
-export function landingHead(page: LandingPage) {
-  return pageHead({
-    path: page.path,
-    title: page.title,
-    description: page.description,
-    nom: page.nom,
-    service: { name: page.service, zones: page.zones, prixDepart: 550 },
-  });
+export function landingHead(page: LandingPage, langue: Langue = "fr") {
+  const en = landingPour(page, "en");
+  return pageHead(
+    {
+      path: page.path,
+      title: page.title,
+      description: page.description,
+      nom: page.nom,
+      service: { name: page.service, zones: page.zones, prixDepart: 550 },
+      en: {
+        title: en.title,
+        description: en.description,
+        nom: en.nom,
+        service: { name: en.service, zones: en.zones, prixDepart: 550 },
+      },
+    },
+    langue,
+  );
+}
+
+/* ---------------------------------- English ---------------------------------- */
+
+const enFaq = prestationPour("en");
+
+const crystalBeachEn: LandingReference = {
+  ...crystalBeach,
+  kind: "A holiday apartment in Saint-François, with direct booking.",
+};
+
+const kafeCeramikEn: LandingReference = {
+  ...kafeCeramik,
+  kind: "A café and pottery workshop in Saint-François, with online workshop booking.",
+};
+
+const demoFaqEn: FaqItem = {
+  question: "Is the demo really free?",
+  answer:
+    "Yes, and it doesn’t commit you to anything. If you don’t want to go further, you owe me nothing.",
+};
+
+const priceFaqEn: FaqItem = {
+  question: "How much does a website cost?",
+  answer:
+    "A showcase website starts at €550. The price then depends on what it needs to do. After the demo, you receive a clear quote, with what is included and what is not.",
+};
+
+/** Textes anglais de chaque page, servis sous /en (mêmes adresses, mêmes images). */
+const landingPagesEn: Record<keyof typeof landingPages, LandingPage> = {
+  guadeloupe: {
+    ...landingPages.guadeloupe,
+    title: "Website design in Guadeloupe from €550",
+    description:
+      "A free demo in your colours: see your website before you pay. Showcase, bookings, payments, built in Les Abymes for all of Guadeloupe.",
+    nom: "Websites in Guadeloupe",
+    service: "Website design in Guadeloupe",
+    eyebrow: "Website design in Guadeloupe",
+    headline: "Your website,",
+    accent: "made in Guadeloupe.",
+    intro:
+      "I’m based in Les Abymes, and I build websites for shops, tradespeople, accommodation and professionals all over Guadeloupe. You see a demo in your colours before you decide.",
+    pointsTitle: "What a local studio changes",
+    points: [
+      {
+        title: "Someone right next door",
+        text: "We can meet, call or write on WhatsApp. And I stay reachable after launch.",
+      },
+      {
+        title: "Your business, not a template",
+        text: "Your services, your photos, your opening hours, the way you talk to your customers.",
+      },
+      {
+        title: "Designed for phones",
+        text: "Your customers look you up on their phone. The website quickly gives them what they want to know.",
+      },
+      {
+        title: "Bookings, deposits, orders",
+        text: "If your business needs it, the website can take bookings, collect a deposit or receive orders.",
+      },
+    ],
+    details: [
+      {
+        title: "Which website for your business?",
+        paragraphs: [
+          "A showcase website is often enough to present your business and get contacted. If you see clients by appointment, host travellers or take orders, the website can also take bookings, collect a payment or a deposit, and show a catalogue.",
+          "It can start simple, then grow with you. Either way, it’s designed for phones and comes with an area to manage it yourself.",
+        ],
+        link: { label: "See websites", href: "/sites-web" },
+      },
+      {
+        title: "How much does a website cost in Guadeloupe?",
+        paragraphs: [
+          "A website starts at €550 for the simplest one, with its management area. The price then depends on what it needs to do: bookings, payments, a catalogue. After the demo, you receive a clear quote, with the price and the timeline.",
+          "The domain name, hosting and external services are separate: they are billed at their real price, with no markup, and stated in the quote. Payment is usually made in three instalments: 40% on order, 40% on approval and 20% at launch.",
+        ],
+        link: { label: "See what’s included", href: "/ce-qui-est-inclus" },
+      },
+      {
+        title: "All over Guadeloupe, from Les Abymes",
+        paragraphs: [
+          "I’m based in Les Abymes, next to Pointe-à-Pitre, and I work with all of Guadeloupe, from Baie-Mahault to Basse-Terre, via Le Gosier, Sainte-Anne, Saint-François or Le Moule. We can meet in person, or do everything on WhatsApp, by phone or by video call.",
+          "My websites are already live: Kafé Céramik and Crystal Beach Courbaril in Saint-François, and a medical practice.",
+        ],
+        link: { label: "See my work", href: "/realisations" },
+      },
+    ],
+    reference: kafeCeramikEn,
+    faq: [
+      {
+        question: "Do you work all over Guadeloupe?",
+        answer: "Yes. I’m in Les Abymes and I work with all of Guadeloupe, in person or remotely.",
+      },
+      demoFaqEn,
+      priceFaqEn,
+      enFaq.questionModifier,
+      enFaq.questionPaiement,
+      enFaq.questionDomaine,
+      enFaq.questionDelai,
+      enFaq.questionVisibilite,
+    ],
+  },
+  martinique: {
+    ...landingPages.martinique,
+    title: "Website design in Martinique from €550",
+    description:
+      "A website for your business in Martinique, built remotely from Guadeloupe. A free demo in your colours, with no commitment.",
+    nom: "Websites in Martinique",
+    service: "Website design in Martinique",
+    eyebrow: "Website design in Martinique",
+    headline: "A website that looks like you,",
+    accent: "for your business in Martinique.",
+    intro:
+      "I’m based in Guadeloupe and I work remotely with businesses across the French Caribbean. Same time zone, exchanges on WhatsApp or by video call, and a demo in your colours before any decision.",
+    pointsTitle: "How we work remotely",
+    points: [
+      {
+        title: "Same time, same habits",
+        text: "You write to me during your day, I reply during mine.",
+      },
+      {
+        title: "You see before you decide",
+        text: "The demo opens on your phone. You can show it to the people around you.",
+      },
+      {
+        title: "One person to talk to",
+        text: "From the first exchange to the follow-up after launch, you always talk to the same person.",
+      },
+      {
+        title: "Your website grows with you",
+        text: "It can start simple, then add bookings, payments or a catalogue.",
+      },
+    ],
+    reference: crystalBeachEn,
+    faq: [
+      {
+        question: "Can we work without meeting?",
+        answer:
+          "Yes. Everything is easy on WhatsApp, by phone or by video call, and you follow every step online.",
+      },
+      demoFaqEn,
+      priceFaqEn,
+    ],
+  },
+  restaurant: {
+    ...landingPages.restaurant,
+    title: "Website for restaurants and caterers, free demo",
+    description:
+      "Your menu, your opening hours, your bookings or orders taken directly, on a website that looks like you. A free demo for your restaurant or catering business.",
+    nom: "Restaurants and caterers",
+    service: "Website for restaurants and caterers",
+    eyebrow: "Restaurants, caterers, pastry shops",
+    headline: "A website that makes people hungry,",
+    accent: "and keen to book.",
+    intro:
+      "Your customers want to see your menu, your opening hours and how to reach you, without searching. I build a website in the image of your food and your place, and I show it to you before you decide.",
+    pointsTitle: "What your website can do",
+    points: [
+      {
+        title: "Your menu, always readable",
+        text: "On phones, with no PDF to download or blurry photo of a menu.",
+      },
+      {
+        title: "Bookings or orders taken directly",
+        text: "Your customers book or order with you, in the way that suits how you’re organised.",
+      },
+      {
+        title: "Your opening hours and address in one tap",
+        text: "One button to call, one button to get there.",
+      },
+      {
+        title: "Your holiday and group menus",
+        text: "A page for your Christmas menus, buffets and events, with requests in one place.",
+      },
+    ],
+    reference: kafeCeramikEn,
+    faq: [
+      {
+        question: "I already have Facebook and Instagram, why a website?",
+        answer:
+          "Your social pages stay useful. The website brings everything together in one place, and helps people find you when they search for a restaurant on Google.",
+      },
+      {
+        question: "Will I be able to edit my menu?",
+        answer:
+          "Yes if you want: it’s planned in the quote. Otherwise, you send me your changes and I take care of them.",
+      },
+      demoFaqEn,
+      priceFaqEn,
+    ],
+  },
+  artisan: {
+    ...landingPages.artisan,
+    title: "Website for tradespeople, quote requests, free demo",
+    description:
+      "Electricians, air conditioning, renovation, gardening: a website to show your work and receive quote requests. Free demo, no commitment.",
+    nom: "Tradespeople",
+    service: "Website for tradespeople",
+    eyebrow: "Tradespeople and service businesses",
+    headline: "Your work speaks for you.",
+    accent: "So should your website.",
+    intro:
+      "When people look for a tradesperson, they check who they are, what they’ve already done and how to reach them. I build a simple website that answers those three questions, and I show it to you before you decide.",
+    pointsTitle: "What your website can do",
+    points: [
+      {
+        title: "Your services and your area",
+        text: "What you do and where you work, written clearly for your customers and for Google.",
+      },
+      {
+        title: "Your work in photos",
+        text: "A gallery of your jobs, added over time.",
+      },
+      {
+        title: "A simple quote request",
+        text: "A short form that gives you the right information before you call back.",
+      },
+      {
+        title: "A button to call you",
+        text: "On phones, your customer reaches you in one tap, even from a job site.",
+      },
+    ],
+    reference: crystalBeachEn,
+    faq: [
+      {
+        question: "I don’t have time to deal with it.",
+        answer:
+          "That’s planned for: I prepare everything from what already exists, and only ask you to approve.",
+      },
+      {
+        question: "I don’t have many photos.",
+        answer: "A few photos taken on your phone are enough to start. We can add more later.",
+      },
+      demoFaqEn,
+      priceFaqEn,
+    ],
+  },
+  locationSaisonniere: {
+    ...landingPages.locationSaisonniere,
+    title: "Booking website for holiday rentals, free demo",
+    description:
+      "A website in your name for your holiday rental or guest house, with direct booking, on top of Airbnb and Booking. Free demo.",
+    nom: "Holiday rentals",
+    service: "Direct booking website for holiday rentals",
+    eyebrow: "Holiday rentals, guest houses, B&Bs",
+    headline: "Your rental deserves",
+    accent: "its own website.",
+    intro:
+      "A website in your name presents your place the way you see it, and lets guests book directly, on top of your listings. I prepare a demo for you before any decision.",
+    pointsTitle: "What your website can do",
+    points: [
+      {
+        title: "Direct booking",
+        text: "Your guests book with you, without going through a platform for every stay.",
+      },
+      {
+        title: "Your photos, your story",
+        text: "The place, the surroundings, your tips: what a listing doesn’t let you tell.",
+      },
+      {
+        title: "Online deposit",
+        text: "The website can collect a deposit, into your own account, under the rules you set.",
+      },
+      {
+        title: "A link for your past guests",
+        text: "Those who loved your place can come back directly to you.",
+      },
+    ],
+    reference: crystalBeachEn,
+    faq: [
+      {
+        question: "Do I have to leave Airbnb or Booking?",
+        answer:
+          "No. Your website comes on top of your listings. You keep your platforms and add a channel of your own.",
+      },
+      {
+        question: "How do I avoid double bookings?",
+        answer:
+          "The website’s calendar is set up to match how you’re organised. We look together at what needs connecting to your current platforms.",
+      },
+      demoFaqEn,
+      priceFaqEn,
+    ],
+  },
+  beaute: {
+    ...landingPages.beaute,
+    title: "Website for hair salons and beauty salons, free demo",
+    description:
+      "Your services, your prices, your work and online appointments, on a website that looks like you. A free demo for your salon.",
+    nom: "Salons and spas",
+    service: "Website for hair salons and beauty salons",
+    eyebrow: "Hair, nails, beauty, wellness",
+    headline: "Your talent shows.",
+    accent: "Your website should show it.",
+    intro:
+      "Your clients discover you on Instagram, then look for your services, your prices and how to book an appointment. I build a website that answers all that, and I show it to you before you decide.",
+    pointsTitle: "What your website can do",
+    points: [
+      {
+        title: "Your services and your prices",
+        text: "Clear and up to date, to answer questions before they’re even asked.",
+      },
+      {
+        title: "Online appointments",
+        text: "Your clients pick a time slot at any hour, even while you’re working.",
+      },
+      {
+        title: "Your best work",
+        text: "A gallery in your image, alongside your Instagram account.",
+      },
+      {
+        title: "Gift vouchers",
+        text: "A page to sell your gift vouchers, handy for the holidays.",
+      },
+    ],
+    reference: kafeCeramikEn,
+    faq: [
+      {
+        question: "I already have an Instagram account that works well.",
+        answer:
+          "Great, it remains your shop window. The website helps people take action: see the prices, book, find you on Google.",
+      },
+      {
+        question: "Can I keep my current appointment tool?",
+        answer: "Yes, we can connect it to the website if it works for you.",
+      },
+      demoFaqEn,
+      priceFaqEn,
+    ],
+  },
+  antillais: {
+    ...landingPages.antillais,
+    title: "Website for Caribbean shops in mainland France, free demo",
+    description:
+      "Creole restaurant, Caribbean caterer, grocery, salon, association: a website built from Guadeloupe that keeps the flavour of the Caribbean. Free demo.",
+    nom: "Caribbean shops in mainland France",
+    service: "Website for Caribbean businesses in mainland France",
+    eyebrow: "Caribbean businesses in mainland France",
+    headline: "A website with the flavour of the Caribbean,",
+    accent: "wherever you are.",
+    intro:
+      "Creole restaurant, caterer, grocery, salon, association: you bring the Caribbean to life in mainland France. I live in Guadeloupe, I know this world, and I build your website remotely.",
+    pointsTitle: "Why work with a studio in Guadeloupe",
+    points: [
+      {
+        title: "No need to explain everything",
+        text: "Your dishes, your products, your customers: we understand each other quickly, and the website shows it.",
+      },
+      {
+        title: "Everything is done remotely",
+        text: "WhatsApp, phone or video call, at a time that suits you.",
+      },
+      {
+        title: "Your orders and your events",
+        text: "Menus, catering, bookings, shop: the website adapts to your business.",
+      },
+      {
+        title: "You see before you decide",
+        text: "I prepare a demo in your colours, with no commitment.",
+      },
+    ],
+    reference: kafeCeramikEn,
+    faq: [
+      {
+        question: "You’re in Guadeloupe, how does it work?",
+        answer:
+          "Very simply: we talk on WhatsApp or by video call. Mainland France is a few hours ahead, and I organise myself to reply during your hours.",
+      },
+      demoFaqEn,
+      priceFaqEn,
+    ],
+  },
+  noel: {
+    ...landingPages.noel,
+    title: "Christmas order website for caterers and pastry chefs",
+    description:
+      "Caterers, pastry chefs, restaurants, florists: a page in your image for your holiday menus and Christmas orders. Free demo.",
+    nom: "Christmas orders",
+    service: "Christmas order website for caterers and pastry chefs",
+    eyebrow: "Caterers, pastry chefs, restaurants, florists",
+    headline: "Your Christmas orders,",
+    accent: "all in one place.",
+    intro:
+      "A page in your image where your customers see your holiday menus and place their order, without dozens of messages to keep track of. I prepare a demo for you before any decision.",
+    pointsTitle: "What your page can do",
+    points: [
+      {
+        title: "Your menus and gift boxes",
+        text: "Photos, prices, quantities and what’s included, clearly presented on phones.",
+      },
+      {
+        title: "Orders in one place",
+        text: "Each request arrives complete: name, phone, dishes, pick-up or delivery date.",
+      },
+      {
+        title: "Your deadlines",
+        text: "Your customers see until when they can order and when to pick up their order.",
+      },
+      {
+        title: "A deposit if you want",
+        text: "The page can collect a deposit into your own account, under your rules.",
+      },
+    ],
+    reference: kafeCeramikEn,
+    example: {
+      label: "See an example order page (in French)",
+      href: "/exemple-commandes-noel",
+    },
+    faq: [
+      {
+        question: "Will it be ready in time?",
+        answer:
+          "The earlier we start, the more time your customers have to order. We set the date together before signing the quote.",
+      },
+      {
+        question: "And after the holidays?",
+        answer:
+          "The page can become a full website in your image, or be reused for your next events.",
+      },
+      demoFaqEn,
+      priceFaqEn,
+    ],
+  },
+};
+
+/** La page dans la langue affichée. */
+export function landingPour(page: LandingPage, langue: Langue): LandingPage {
+  if (langue === "fr") return page;
+  const cle = (Object.keys(landingPages) as (keyof typeof landingPages)[]).find(
+    (nom) => landingPages[nom].path === page.path,
+  );
+  return cle ? landingPagesEn[cle] : page;
 }

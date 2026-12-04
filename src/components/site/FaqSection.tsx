@@ -1,15 +1,11 @@
 import { ChevronDown } from "lucide-react";
 import { reveal } from "@/components/site/Motion";
+import { useT } from "@/lib/langue";
 
 export type FaqItem = { question: string; answer: string };
 
-export function FaqSection({
-  items,
-  title = "Vos questions",
-}: {
-  items: FaqItem[];
-  title?: string;
-}) {
+export function FaqSection({ items, title }: { items: FaqItem[]; title?: string }) {
+  const t = useT();
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -31,7 +27,7 @@ export function FaqSection({
           {...reveal()}
           className="font-display text-[clamp(1.9rem,3.2vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-0.04em]"
         >
-          {title}
+          {title ?? t("Vos questions", "Your questions")}
         </h2>
         <div className="mt-8 grid gap-3">
           {items.map((item, index) => (

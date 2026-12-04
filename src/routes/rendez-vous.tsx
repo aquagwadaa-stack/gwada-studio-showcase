@@ -1,37 +1,35 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { Mail } from "lucide-react";
 import { PriseDeRendezVous } from "@/components/site/PriseDeRendezVous";
 import { WhatsAppIcon } from "@/components/site/WhatsApp";
 import { rise } from "@/components/site/Motion";
 import { contactInfo, whatsappLink } from "@/lib/contact-info";
-import type { Langue } from "@/lib/rendez-vous";
+import { langueDe, useLangue } from "@/lib/langue";
 import { pageHead } from "@/lib/seo";
 
-type Recherche = { lang?: "en"; src?: string };
+type Recherche = { src?: string };
 
 export const Route = createFileRoute("/rendez-vous")({
   staticData: { sitemap: true },
-  validateSearch: (search: Record<string, unknown>): Recherche => ({
-    ...(search.lang === "en" ? { lang: "en" as const } : {}),
-    ...(typeof search.src === "string" && search.src ? { src: search.src.slice(0, 40) } : {}),
-  }),
-  head: ({ match }) => {
-    const enAnglais = match.search.lang === "en";
-    const tete = pageHead({
-      path: "/rendez-vous",
-      title: enAnglais
-        ? "Book a call — Gwada Web Studio"
-        : "Prendre rendez-vous — Gwada Web Studio",
-      description: enAnglais
-        ? "Book a free call with Gwada Web Studio, on Zoom or by phone. Times shown in your own time zone."
-        : "Réservez un appel ou une visio Zoom gratuite avec Gwada Web Studio pour parler de votre site, de votre application ou d’un devis. Créneaux libres en direct.",
-      nom: enAnglais ? undefined : "Rendez-vous",
-    });
-    // La version anglaise reste hors de Google : la page de référence est la version française.
-    return enAnglais
-      ? { ...tete, meta: [...tete.meta, { name: "robots", content: "noindex, follow" }] }
-      : tete;
-  },
+  validateSearch: (search: Record<string, unknown>): Recherche =>
+    typeof search.src === "string" && search.src ? { src: search.src.slice(0, 40) } : {},
+  head: ({ match }) =>
+    pageHead(
+      {
+        path: "/rendez-vous",
+        title: "Prendre rendez-vous — Gwada Web Studio",
+        description:
+          "Réservez un appel ou une visio Zoom gratuite avec Gwada Web Studio pour parler de votre site, de votre application ou d’un devis. Créneaux libres en direct.",
+        nom: "Rendez-vous",
+        en: {
+          title: "Book a call — Gwada Web Studio",
+          description:
+            "Book a free call with Gwada Web Studio, on Zoom or by phone, to talk about your website, your app or a quote. Times shown in your own time zone.",
+          nom: "Book a call",
+        },
+      },
+      langueDe(match.search),
+    ),
   component: RendezVousPage,
 });
 
@@ -45,7 +43,6 @@ const textes = {
     questionTexte: "Pas besoin de rendez-vous : écrivez-moi, je vous réponds rapidement.",
     whatsapp: "Bonjour, j’ai une question : ",
     email: "E-mail",
-    autreLangue: "English",
   },
   en: {
     surtitre: "Book a call",
@@ -56,13 +53,11 @@ const textes = {
     questionTexte: "No need to book: message me and I’ll get back to you quickly.",
     whatsapp: "Hello, I have a question: ",
     email: "Email",
-    autreLangue: "Français",
   },
 } as const;
 
 function RendezVousPage() {
-  const { lang, src } = Route.useSearch();
-  const langue: Langue = lang === "en" ? "en" : "fr";
+  const langue = useLangue();
   const t = textes[langue];
 
   return (
@@ -72,20 +67,7 @@ function RendezVousPage() {
         <div className="absolute inset-x-0 bottom-0 h-[30rem] bg-[radial-gradient(circle_at_25%_100%,rgba(84,215,200,.12),transparent_62%)]" />
         <div className="relative mx-auto grid max-w-[1180px] grid-cols-1 gap-8 lg:grid-cols-[minmax(0,.78fr)_minmax(0,1.22fr)] lg:items-start lg:gap-12">
           <div className="min-w-0 lg:sticky lg:top-28">
-            <div className="flex items-center justify-between gap-3">
-              <p className="gws-rise text-sm font-bold text-[#54d7c8]">{t.surtitre}</p>
-              <Link
-                to="/rendez-vous"
-                search={
-                  langue === "en" ? (src ? { src } : {}) : { lang: "en", ...(src ? { src } : {}) }
-                }
-                hrefLang={langue === "en" ? "fr" : "en"}
-                className="rounded-full border border-white/15 px-3 py-1 text-[11px] font-bold text-white/65 transition hover:border-white/35 hover:text-white"
-                data-testid="rdv-langue"
-              >
-                {t.autreLangue}
-              </Link>
-            </div>
+            <p className="gws-rise text-sm font-bold text-[#54d7c8]">{t.surtitre}</p>
             <h1
               {...rise(1)}
               className="gws-rise mt-3 font-display text-[clamp(2rem,4.2vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.045em]"

@@ -1,3 +1,5 @@
+import type { Langue } from "@/lib/langue";
+
 export type PageLongue = { image: string; hauteur: number };
 
 export type Realisation = {
@@ -74,3 +76,59 @@ export const realisations: Realisation[] = [
 ];
 
 export const realisationsClients = realisations.filter((item) => !item.own);
+
+/** Version anglaise des textes de chaque réalisation (les avis sont traduits du français). */
+const enAnglais: Record<
+  string,
+  Pick<Realisation, "kind" | "summary" | "features" | "alt"> & { quote?: string }
+> = {
+  "kafe-ceramik": {
+    kind: "Café and pottery workshop in Saint-François",
+    summary:
+      "A website that feels like the place: visitors discover the menu and the workshops, then book their visit online.",
+    features: ["Online booking", "Menu and workshops", "Management area"],
+    alt: "Home page of the Kafé Céramik website",
+    quote:
+      "He found us solutions at every step and the result is beautiful: the website is exactly what we wanted.",
+  },
+  "crystal-beach": {
+    kind: "Holiday rental in Saint-François",
+    summary:
+      "An apartment presented with its photos, its surroundings and a stay guide, with availability and direct booking.",
+    features: ["Direct booking", "Availability", "Stay guide"],
+    alt: "Home page of the Crystal Beach Courbaril website",
+    quote: "The website is exactly what I wanted, and I’m delighted with the result.",
+  },
+  "cabinet-medical": {
+    kind: "General practice in Saint-François",
+    summary:
+      "A clear website for patients: appointments, opening hours, directions and practical information in one place.",
+    features: ["Appointment booking", "Opening hours and directions", "Editable content"],
+    alt: "Appointment section of the medical practice website’s home page",
+    quote:
+      "Our exchanges were simple and efficient, with a good understanding of what my practice needs.",
+  },
+};
+
+function traduireRealisation(item: Realisation): Realisation {
+  const en = enAnglais[item.slug];
+  if (!en) return item;
+  return {
+    ...item,
+    name: item.slug === "cabinet-medical" ? "Medical practice" : item.name,
+    address: item.slug === "cabinet-medical" ? "Practice website" : item.address,
+    kind: en.kind,
+    summary: en.summary,
+    features: en.features,
+    alt: en.alt,
+    quote: item.quote && en.quote ? { ...item.quote, text: en.quote } : item.quote,
+  };
+}
+
+export function realisationsPour(langue: Langue) {
+  return langue === "en" ? realisations.map(traduireRealisation) : realisations;
+}
+
+export function realisationsClientsPour(langue: Langue) {
+  return realisationsPour(langue).filter((item) => !item.own);
+}

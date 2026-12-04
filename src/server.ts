@@ -47,16 +47,20 @@ export function redirectionPermanente(url: URL): string | null {
   // sinon « Location: //autre-site.com » enverrait le visiteur sur un autre domaine.
   let chemin = url.pathname.replace(/^\/+/, "/");
   if (chemin.length > 1 && chemin.endsWith("/")) chemin = chemin.replace(/\/+$/, "") || "/";
-  let lisible = chemin;
+  // Mêmes corrections pour la version anglaise, sous /en.
+  const prefixe = /^\/en(\/|$)/.test(chemin) ? "/en" : "";
+  let reste = prefixe ? chemin.slice(prefixe.length) || "/" : chemin;
+  let lisible = reste;
   try {
-    lisible = decodeURIComponent(chemin);
+    lisible = decodeURIComponent(reste);
   } catch {
     // adresse mal encodée : on garde la forme brute
   }
   const bas = lisible.toLowerCase();
-  if (bas !== "/realisations" && /^\/r[eé]alisations?[^/]*$/.test(bas)) chemin = "/realisations";
+  if (bas !== "/realisations" && /^\/r[eé]alisations?[^/]*$/.test(bas)) reste = "/realisations";
   else if (bas !== "/demo-gratuite" && (bas === "/demo" || /^\/demo-gratuite[^/]*$/.test(bas)))
-    chemin = "/demo-gratuite";
+    reste = "/demo-gratuite";
+  chemin = prefixe ? (reste === "/" ? prefixe : prefixe + reste) : reste;
   if (!chemin.startsWith("/") || chemin.startsWith("//")) return null;
   return chemin !== url.pathname ? chemin + url.search : null;
 }

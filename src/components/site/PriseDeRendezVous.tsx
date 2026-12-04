@@ -187,7 +187,7 @@ const textes = {
     limitePersonne: "You already have two upcoming bookings. Message me on WhatsApp to change one.",
     erreurGenerale: "The booking did not go through. Please try again, or message me on WhatsApp.",
     confidentialite: "Your details are only used to prepare this call.",
-    confidentialiteLien: "Privacy (in French)",
+    confidentialiteLien: "Privacy",
     reserve: "You’re booked.",
     leJour: (jour: string, heure: string) => `${jour} at ${heure}`,
     heureDe: (ville: string) => `${ville} time`,

@@ -1,8 +1,7 @@
 import { useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { whatsappLink } from "@/lib/contact-info";
-
-const defaultMessage = "Bonjour, je voudrais une démo gratuite pour mon commerce : ";
+import { useT } from "@/lib/langue";
 
 export function WhatsAppIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -23,6 +22,7 @@ const pagesWithForm = [
 ];
 
 export function WhatsAppFloat() {
+  const t = useT();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const pageAvecFormulaire = pagesWithForm.some((path) => pathname.startsWith(path));
   const [formulaireDepasse, setFormulaireDepasse] = useState(false);
@@ -47,10 +47,15 @@ export function WhatsAppFloat() {
 
   return (
     <a
-      href={whatsappLink(defaultMessage)}
+      href={whatsappLink(
+        t(
+          "Bonjour, je voudrais une démo gratuite pour mon commerce : ",
+          "Hello, I’d like a free demo for my business: ",
+        ),
+      )}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Écrire sur WhatsApp"
+      aria-label={t("Écrire sur WhatsApp", "Message on WhatsApp")}
       data-cta="float-whatsapp"
       style={{ marginBottom: "var(--gws-consent-h, 0px)" }}
       className="fixed bottom-4 right-4 z-40 inline-flex h-12 items-center gap-2 rounded-full bg-[#54d7c8] px-3.5 text-sm font-black text-[#0d1715] shadow-[0_14px_35px_rgba(0,0,0,.35)] transition hover:-translate-y-0.5 hover:bg-[#f7f7ef] sm:bottom-6 sm:right-6 sm:px-5"

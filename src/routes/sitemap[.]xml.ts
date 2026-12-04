@@ -1,11 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getRouterInstance } from "@tanstack/react-start";
+import { cheminPublic } from "@/lib/langue";
 import { sitemapStaticPaths, sitemapXML, type SitemapEntry } from "@/lib/sitemap";
 
 const BASE_URL = "https://gwadawebstudio.fr";
 
 // À changer quand le contenu des pages change vraiment : Google s'en sert pour revenir les lire.
-const DERNIERE_MISE_A_JOUR = "2026-11-06";
+const DERNIERE_MISE_A_JOUR = "2026-12-04";
 
 export const Route = createFileRoute("/sitemap.xml")({
   staticData: { sitemap: false },
@@ -19,10 +20,13 @@ export const Route = createFileRoute("/sitemap.xml")({
           });
         }
         const router = await getRouterInstance();
-        const entries: SitemapEntry[] = sitemapStaticPaths(router).map((path) => ({
-          path,
-          lastmod: DERNIERE_MISE_A_JOUR,
-        }));
+        // Chaque page existe aussi en anglais, sous /en (voir src/lib/langue.ts).
+        const entries: SitemapEntry[] = sitemapStaticPaths(router).flatMap((path) =>
+          (["fr", "en"] as const).map((langue) => ({
+            path: cheminPublic(path, langue),
+            lastmod: DERNIERE_MISE_A_JOUR,
+          })),
+        );
         // Add queries for dynamic pages selected for SEO, using sitemapPathForLocation.
         if (entries.length === 0) {
           return new Response(

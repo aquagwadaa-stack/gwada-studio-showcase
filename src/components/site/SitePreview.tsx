@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { reveal } from "@/components/site/Motion";
+import { useT } from "@/lib/langue";
 import type { PageLongue, Realisation } from "@/lib/realisations";
 
 type BrowserFrameProps = {
@@ -79,6 +80,7 @@ export function RealisationCard({
   index?: number;
   sizes?: string;
 }) {
+  const t = useT();
   return (
     <article {...reveal(index)}>
       <a
@@ -86,7 +88,10 @@ export function RealisationCard({
         target="_blank"
         rel="noopener noreferrer"
         className="group block rounded-2xl"
-        aria-label={`Ouvrir ${item.name} dans un nouvel onglet`}
+        aria-label={t(
+          `Ouvrir ${item.name} dans un nouvel onglet`,
+          `Open ${item.name} in a new tab`,
+        )}
         data-cta={`realisation-${item.slug}`}
       >
         <BrowserFrame
@@ -109,7 +114,7 @@ export function RealisationCard({
           className="gws-lien inline-flex shrink-0 items-center gap-1 pt-1 text-sm font-bold"
           data-cta={`realisation-lien-${item.slug}`}
         >
-          {item.own ? "Voir l’application" : "Voir le site"}
+          {item.own ? t("Voir l’application", "See the app") : t("Voir le site", "See the website")}
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>

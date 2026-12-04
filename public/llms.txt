@@ -20,6 +20,7 @@ Sites à partir de 550 €, avec un espace pour les gérer soi-même. Applicatio
 - [Réalisations](https://gwadawebstudio.fr/realisations) : Kafé Céramik, Crystal Beach Courbaril et un cabinet médical.
 - [Prendre rendez-vous](https://gwadawebstudio.fr/rendez-vous) : appel ou visio Zoom gratuite, sans engagement, en choisissant un créneau libre (affiché dans le fuseau horaire du visiteur).
 - [Contact](https://gwadawebstudio.fr/contact) : WhatsApp et téléphone au 07 45 47 65 34, gwada.web.studio@gmail.com.
+- [English version](https://gwadawebstudio.fr/en) : tout le site existe aussi en anglais, aux mêmes adresses précédées de /en.
 
 ## Par activité
 

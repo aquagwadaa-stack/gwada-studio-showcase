@@ -4,18 +4,32 @@ import { DemoRequestForm } from "@/components/site/DemoRequestForm";
 import { FaqSection } from "@/components/site/FaqSection";
 import { reveal, rise } from "@/components/site/Motion";
 import { BrowserFrame } from "@/components/site/SitePreview";
-import type { LandingPage } from "@/lib/landing-pages";
+import { landingPour, type LandingPage } from "@/lib/landing-pages";
+import { cheminPublic, useLangue, useT } from "@/lib/langue";
 
-const steps = [
-  { title: "Vous me présentez votre activité", text: "Le nom et un lien suffisent." },
-  {
-    title: "Je prépare votre démonstration",
-    text: "À vos couleurs, à ouvrir sur votre téléphone.",
-  },
-  { title: "Vous décidez", text: "Devis clair si elle vous plaît, rien à payer sinon." },
-];
+const steps = {
+  fr: [
+    { title: "Vous me présentez votre activité", text: "Le nom et un lien suffisent." },
+    {
+      title: "Je prépare votre démonstration",
+      text: "À vos couleurs, à ouvrir sur votre téléphone.",
+    },
+    { title: "Vous décidez", text: "Devis clair si elle vous plaît, rien à payer sinon." },
+  ],
+  en: [
+    { title: "You tell me about your business", text: "The name and a link are enough." },
+    {
+      title: "I prepare your demo",
+      text: "In your colours, ready to open on your phone.",
+    },
+    { title: "You decide", text: "A clear quote if you like it, nothing to pay otherwise." },
+  ],
+};
 
-export function SeoLanding({ page }: { page: LandingPage }) {
+export function SeoLanding({ page: pageFr }: { page: LandingPage }) {
+  const langue = useLangue();
+  const t = useT();
+  const page = landingPour(pageFr, langue);
   return (
     <div className="bg-[#0d1715] text-[#f7f7ef]">
       <section className="relative overflow-hidden px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16 lg:px-12">
@@ -36,8 +50,10 @@ export function SeoLanding({ page }: { page: LandingPage }) {
               {page.intro}
             </p>
             <p {...rise(3)} className="gws-rise mt-5 text-sm font-bold text-white/80">
-              Voyez votre site avant de payer : démonstration gratuite, sans engagement. Sites à
-              partir de 550 €.
+              {t(
+                "Voyez votre site avant de payer : démonstration gratuite, sans engagement. Sites à partir de 550 €.",
+                "See your website before you pay: free demo, no commitment. Websites from €550.",
+              )}
             </p>
             {page.example && (
               <a
@@ -91,7 +107,7 @@ export function SeoLanding({ page }: { page: LandingPage }) {
                 ))}
                 {detail.link && (
                   <a
-                    href={detail.link.href}
+                    href={cheminPublic(detail.link.href, langue)}
                     className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-[#54d7c8]"
                   >
                     {detail.link.label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -107,10 +123,10 @@ export function SeoLanding({ page }: { page: LandingPage }) {
         <div className="mx-auto grid max-w-[1280px] gap-10 lg:grid-cols-2">
           <div {...reveal()}>
             <h2 className="font-display text-[clamp(1.9rem,3.2vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-0.04em]">
-              Comment ça se passe
+              {t("Comment ça se passe", "How it works")}
             </h2>
             <ol className="mt-8 grid gap-5">
-              {steps.map((step, index) => (
+              {steps[langue].map((step, index) => (
                 <li key={step.title} className="flex gap-4">
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#54d7c8] text-sm font-black text-[#0d1715]">
                     {index + 1}
@@ -125,19 +141,25 @@ export function SeoLanding({ page }: { page: LandingPage }) {
           </div>
           <div {...reveal(1)} className="self-start">
             <h2 className="font-display text-[clamp(1.9rem,3.2vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-0.04em]">
-              Un site déjà en ligne
+              {t("Un site déjà en ligne", "A website already live")}
             </h2>
             <a
               href={page.reference.url}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 block rounded-2xl"
-              aria-label={`Ouvrir ${page.reference.name} dans un nouvel onglet`}
+              aria-label={t(
+                `Ouvrir ${page.reference.name} dans un nouvel onglet`,
+                `Open ${page.reference.name} in a new tab`,
+              )}
               data-cta="landing-reference"
             >
               <BrowserFrame
                 image={page.reference.image}
-                alt={`Page d’accueil du site ${page.reference.name}`}
+                alt={t(
+                  `Page d’accueil du site ${page.reference.name}`,
+                  `Home page of the ${page.reference.name} website`,
+                )}
                 address={page.reference.domain}
                 sizes="(min-width: 1024px) 600px, 100vw"
               />
@@ -156,14 +178,17 @@ export function SeoLanding({ page }: { page: LandingPage }) {
           className="mx-auto flex max-w-[1280px] flex-col gap-6 rounded-[2rem] bg-[#54d7c8] p-7 text-[#0d271f] sm:p-10 lg:flex-row lg:items-center lg:justify-between"
         >
           <h2 className="max-w-2xl font-display text-[clamp(1.8rem,3.2vw,2.8rem)] font-extrabold leading-[1.08] tracking-[-0.04em]">
-            Le plus simple, c’est de voir le résultat.
+            {t(
+              "Le plus simple, c’est de voir le résultat.",
+              "The simplest thing is to see the result.",
+            )}
           </h2>
           <Link
             to="/demo-gratuite"
             className="inline-flex min-h-13 shrink-0 items-center justify-center gap-2 rounded-full bg-[#102b23] px-7 text-sm font-extrabold text-white transition hover:bg-[#18483a]"
             data-cta="landing-final"
           >
-            Recevoir ma démo gratuite <ArrowRight className="h-4 w-4" />
+            {t("Recevoir ma démo gratuite", "Get my free demo")} <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </section>

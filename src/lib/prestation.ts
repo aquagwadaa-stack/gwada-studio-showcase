@@ -1,3 +1,4 @@
+import type { Langue } from "@/lib/langue";
 import { offreLocation, prixLocation } from "@/lib/location";
 
 export type LigneInclus = { title: string; text: string };
@@ -155,3 +156,176 @@ export const questionVisibilite = {
   answer:
     "Chaque site comprend les bases pour Google et pour les IA comme ChatGPT. Personne ne peut garantir une place, mais votre site sera clair et facile à comprendre pour eux.",
 };
+
+/* ---------------------------------- English ---------------------------------- */
+
+const etapesInclusEn: { title: string; items: LigneInclus[] }[] = [
+  {
+    title: "Before we start",
+    items: [
+      {
+        title: "A free demo",
+        text: "A first version in your colours, to open on your phone, with no commitment.",
+      },
+      {
+        title: "A real conversation about your business",
+        text: "We look together at what you need, on WhatsApp, by phone, by video call or in person.",
+      },
+      {
+        title: "A clear quote",
+        text: "What is included, what is not, the price and the timeline: everything is in writing before we start.",
+      },
+    ],
+  },
+  {
+    title: "During the build",
+    items: [
+      {
+        title: "A result that looks like you",
+        text: "Your colours, your photos and the way you talk to your customers, not a copied template.",
+      },
+      {
+        title: "Designed for phones",
+        text: "Your website looks good and works well on phones, tablets and computers.",
+      },
+      {
+        title: "An area to manage everything yourself",
+        text: "It comes with every website, more or less complete depending on the project. You edit your content without touching the code.",
+      },
+      {
+        title: "The basics for Google and AI",
+        text: "Titles, descriptions and site structure are taken care of so that Google and AI assistants understand your business.",
+      },
+      {
+        title: "Two rounds of changes",
+        text: "You group your feedback and I apply it. Two rounds are included in the price.",
+      },
+    ],
+  },
+  {
+    title: "At launch",
+    items: [
+      {
+        title: "Testing before going live",
+        text: "I check the pages, links and forms, on phones and on computers.",
+      },
+      {
+        title: "Going live",
+        text: "I publish the website at your address and check that everything works.",
+      },
+      {
+        title: "A walkthrough",
+        text: "I show you how to use your area, on what you will really do day to day.",
+      },
+      {
+        title: "Your logins",
+        text: "You receive your logins and a simple summary of what was set up.",
+      },
+    ],
+  },
+  {
+    title: "After launch",
+    items: [
+      {
+        title: "Bugs get fixed",
+        text: "If a problem comes from the website I delivered, I fix it, with no time limit, as long as nobody else has changed it.",
+      },
+      {
+        title: "The same person to talk to",
+        text: "You write directly to the person who built your website, here in Guadeloupe.",
+      },
+    ],
+  },
+];
+
+const horsInclusEn: LigneInclus[] = [
+  {
+    title: "Domain name, hosting and external services",
+    text: "Email, text messages, online payment: billed at the provider’s real price, with no markup. With a rental, hosting and the domain name are included.",
+  },
+  {
+    title: "New features",
+    text: "A new feature or a redesign after launch has its own price, which you agree to beforehand.",
+  },
+  {
+    title: "Your texts and photos",
+    text: "You send them to me, and the timeline starts once I have them.",
+  },
+  {
+    title: "Photos, videos and social media",
+    text: "I don’t offer them: I focus on websites, apps and tools.",
+  },
+];
+
+const echeancesEn = [
+  { part: 40, title: "On order", text: "Once the quote is signed." },
+  { part: 40, title: "On approval", text: "When you have approved how it works." },
+  { part: 20, title: "At launch", text: "When your website is live." },
+];
+
+const inclusEssentielEn = [
+  "A free demo, before any decision",
+  "A clear quote, with the price and the timeline",
+  "A result that looks like you, designed for phones",
+  "An area to manage everything yourself",
+  "The basics for Google and AI",
+  "Two rounds of changes included",
+  "Going live and a walkthrough",
+  "The same person to talk to, and bugs fixed after launch",
+];
+
+const questionsEn = {
+  questionPrix: {
+    question: "How much does a website cost?",
+    answer:
+      "A website starts at €550 for the simplest one, with its management area. The price then depends on what it needs to do: bookings, payments, a catalogue. After the demo, you receive a clear quote.",
+  },
+  questionModifier: {
+    question: "Will I be able to edit my website myself?",
+    answer:
+      "Yes. Every website comes with an area to manage it yourself, more or less complete depending on the project, and I show you how to use it.",
+  },
+  questionPaiement: {
+    question: "When do I pay?",
+    answer: `Nothing for the demo. Once the quote is signed, payment is usually made in three instalments: 40% on order, 40% on approval and 20% at launch. You can also rent your website: €${offreLocation.signature} on signing, then €${offreLocation.parMois} a month, with hosting, the domain name and maintenance included.`,
+  },
+  questionDomaine: {
+    question: "Are the domain name and hosting included?",
+    answer: `For a website you buy, they are external services: they are billed at their real price, with no markup, and stated in the quote. With a rental, they are included in the €${offreLocation.parMois} a month.`,
+  },
+  questionDelai: {
+    question: "How long does it take?",
+    answer:
+      "It depends on the project and on when you send me your texts and photos. The timeline is written in the quote.",
+  },
+  questionVisibilite: {
+    question: "Will my website show up on Google and AI assistants?",
+    answer:
+      "Every website includes the basics for Google and for AI assistants like ChatGPT. Nobody can guarantee a ranking, but your website will be clear and easy for them to understand.",
+  },
+};
+
+/** Textes de prestation dans la langue affichée. */
+export function prestationPour(langue: Langue) {
+  if (langue === "en") {
+    return {
+      etapesInclus: etapesInclusEn,
+      horsInclus: horsInclusEn,
+      echeances: echeancesEn,
+      inclusEssentiel: inclusEssentielEn,
+      ...questionsEn,
+    };
+  }
+  return {
+    etapesInclus,
+    horsInclus,
+    echeances,
+    inclusEssentiel,
+    questionPrix,
+    questionModifier,
+    questionPaiement,
+    questionDomaine,
+    questionDelai,
+    questionVisibilite,
+  };
+}

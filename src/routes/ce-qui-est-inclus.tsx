@@ -2,13 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Minus } from "lucide-react";
 import { FaqSection } from "@/components/site/FaqSection";
 import { reveal, rise } from "@/components/site/Motion";
-import {
-  echeances,
-  etapesInclus,
-  horsInclus,
-  questionDomaine,
-  questionPaiement,
-} from "@/lib/prestation";
+import { langueDe, useLangue, useT, type Langue } from "@/lib/langue";
+import { prestationPour } from "@/lib/prestation";
 import { offreLocation } from "@/lib/location";
 import { pageHead } from "@/lib/seo";
 
@@ -18,67 +13,116 @@ const description =
 
 export const Route = createFileRoute("/ce-qui-est-inclus")({
   staticData: { sitemap: true },
-  head: () =>
-    pageHead({
-      path: "/ce-qui-est-inclus",
-      title,
-      description,
-      nom: "Ce qui est inclus",
-    }),
+  head: ({ match }) =>
+    pageHead(
+      {
+        path: "/ce-qui-est-inclus",
+        title,
+        description,
+        nom: "Ce qui est inclus",
+        en: {
+          title: "What a project includes — Gwada Web Studio",
+          description:
+            "Demo, clear quote, management area, launch, walkthrough, follow-up: everything a project includes, and what is paid separately.",
+          nom: "What’s included",
+        },
+      },
+      langueDe(match.search),
+    ),
   component: InclusPage,
 });
 
-const tarifs = [
-  { label: "Sites internet", value: "à partir de 550 €" },
-  { label: "Applications et outils", value: "sur devis" },
-  {
-    label: "Location d’un site",
-    value: `${offreLocation.signature} € puis ${offreLocation.parMois} €/mois`,
-  },
-  { label: "Cartes d’avis Google", value: "à partir de 29,90 €" },
-];
+const tarifs = {
+  fr: [
+    { label: "Sites internet", value: "à partir de 550 €" },
+    { label: "Applications et outils", value: "sur devis" },
+    {
+      label: "Location d’un site",
+      value: `${offreLocation.signature} € puis ${offreLocation.parMois} €/mois`,
+    },
+    { label: "Cartes d’avis Google", value: "à partir de 29,90 €" },
+  ],
+  en: [
+    { label: "Websites", value: "from €550" },
+    { label: "Apps and tools", value: "on quote" },
+    {
+      label: "Website rental",
+      value: `€${offreLocation.signature} then €${offreLocation.parMois}/month`,
+    },
+    { label: "Google review cards", value: "from €29.90" },
+  ],
+};
 
-const questions = [
-  {
-    question: "Que comprend un site à 550 € ?",
-    answer:
-      "C’est le site le plus simple : il présente votre activité et comprend déjà son espace de gestion. Le devis précise exactement ce qui est prévu pour vous.",
-  },
-  questionPaiement,
-  questionDomaine,
-  {
-    question: "Et si je veux ajouter quelque chose après la mise en ligne ?",
-    answer:
-      "C’est possible. Une nouvelle fonction a son propre prix, que je vous annonce avant de commencer.",
-  },
-  {
-    question: "Combien de temps faut-il ?",
-    answer:
-      "Cela dépend du projet et du moment où vous me confiez vos textes et vos photos. Le délai est écrit dans le devis.",
-  },
-];
+function questionsPour(langue: Langue) {
+  const { questionPaiement, questionDomaine } = prestationPour(langue);
+  if (langue === "en") {
+    return [
+      {
+        question: "What does a €550 website include?",
+        answer:
+          "It’s the simplest website: it presents your business and already comes with its management area. The quote states exactly what is planned for you.",
+      },
+      questionPaiement,
+      questionDomaine,
+      {
+        question: "What if I want to add something after launch?",
+        answer:
+          "That’s possible. A new feature has its own price, which I tell you before starting.",
+      },
+      {
+        question: "How long does it take?",
+        answer:
+          "It depends on the project and on when you send me your texts and photos. The timeline is written in the quote.",
+      },
+    ];
+  }
+  return [
+    {
+      question: "Que comprend un site à 550 € ?",
+      answer:
+        "C’est le site le plus simple : il présente votre activité et comprend déjà son espace de gestion. Le devis précise exactement ce qui est prévu pour vous.",
+    },
+    questionPaiement,
+    questionDomaine,
+    {
+      question: "Et si je veux ajouter quelque chose après la mise en ligne ?",
+      answer:
+        "C’est possible. Une nouvelle fonction a son propre prix, que je vous annonce avant de commencer.",
+    },
+    {
+      question: "Combien de temps faut-il ?",
+      answer:
+        "Cela dépend du projet et du moment où vous me confiez vos textes et vos photos. Le délai est écrit dans le devis.",
+    },
+  ];
+}
 
 function InclusPage() {
+  const langue = useLangue();
+  const t = useT();
+  const { etapesInclus, horsInclus, echeances } = prestationPour(langue);
   return (
     <div className="bg-[#0d1715] text-[#f7f7ef]">
       <section className="relative overflow-hidden border-b border-white/10 px-5 pb-12 pt-14 sm:px-8 sm:pb-16 sm:pt-20 lg:px-12">
         <div className="gws-grid pointer-events-none absolute inset-0 opacity-30" />
         <div className="relative mx-auto max-w-[1280px]">
           <h1 className="gws-rise max-w-3xl font-display text-[clamp(2.25rem,4.3vw,3.75rem)] font-extrabold leading-[1.05] tracking-[-0.05em]">
-            Ce qui est inclus dans chaque prestation
+            {t("Ce qui est inclus dans chaque prestation", "What every project includes")}
           </h1>
           <p
             {...rise(1)}
             className="gws-rise mt-4 max-w-2xl text-base leading-relaxed text-white/68 sm:text-[17px]"
           >
-            Vous savez ce que vous avez pour votre argent avant de signer, de la démonstration
-            jusqu’au suivi après la mise en ligne.
+            {t(
+              "Vous savez ce que vous avez pour votre argent avant de signer, de la démonstration jusqu’au suivi après la mise en ligne.",
+              "You know what you get for your money before you sign, from the demo to the follow-up after launch.",
+            )}
           </p>
           <dl
             {...rise(2)}
             className="gws-rise mt-8 grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-4"
           >
-            {tarifs.map((tarif) => (
+            {tarifs[langue].map((tarif) => (
               <div
                 key={tarif.label}
                 className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3"
@@ -131,10 +175,13 @@ function InclusPage() {
         <div className="mx-auto grid max-w-[1280px] gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
           <div {...reveal()}>
             <h2 className="font-display text-[clamp(1.9rem,3.2vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-0.04em]">
-              Ce qui n’est pas inclus
+              {t("Ce qui n’est pas inclus", "What is not included")}
             </h2>
             <p className="mt-3 max-w-md text-[15px] leading-relaxed text-white/62 sm:text-base">
-              C’est dit clairement dans le devis, avant que vous décidiez.
+              {t(
+                "C’est dit clairement dans le devis, avant que vous décidiez.",
+                "It’s stated clearly in the quote, before you decide.",
+              )}
             </p>
           </div>
           <ul className="grid gap-5">
@@ -159,11 +206,13 @@ function InclusPage() {
         <div className="mx-auto max-w-[1280px]">
           <div {...reveal()}>
             <h2 className="font-display text-[clamp(1.9rem,3.2vw,2.9rem)] font-extrabold leading-[1.08] tracking-[-0.04em]">
-              Comment se passe le paiement
+              {t("Comment se passe le paiement", "How payment works")}
             </h2>
             <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/62 sm:text-base">
-              Rien à payer pour la démonstration. On démarre une fois le devis signé, et le paiement
-              se fait habituellement en trois fois.
+              {t(
+                "Rien à payer pour la démonstration. On démarre une fois le devis signé, et le paiement se fait habituellement en trois fois.",
+                "Nothing to pay for the demo. We start once the quote is signed, and payment is usually made in three instalments.",
+              )}
             </p>
           </div>
           <div className="mt-8 grid gap-4 md:grid-cols-[2fr_2fr_1fr] md:gap-1.5">
@@ -172,7 +221,7 @@ function InclusPage() {
                 <div
                   className={`flex h-12 items-center rounded-lg px-4 font-display text-lg font-extrabold text-[#0d1715] ${index === 2 ? "bg-[#ffae96]" : index === 1 ? "bg-[#f2cb5d]" : "bg-[#54d7c8]"}`}
                 >
-                  {echeance.part} %
+                  {t(`${echeance.part} %`, `${echeance.part}%`)}
                 </div>
                 <h3 className="mt-3 text-base font-extrabold">{echeance.title}</h3>
                 <p className="mt-0.5 pr-3 text-sm leading-relaxed text-white/60">{echeance.text}</p>
@@ -182,7 +231,7 @@ function InclusPage() {
         </div>
       </section>
 
-      <FaqSection items={questions} />
+      <FaqSection items={questionsPour(langue)} />
 
       <section className="px-5 pb-20 sm:px-8 sm:pb-24 lg:px-12">
         <div
@@ -190,14 +239,18 @@ function InclusPage() {
           className="mx-auto flex max-w-[1280px] flex-col gap-6 rounded-[2rem] bg-[#54d7c8] p-7 text-[#0d271f] sm:p-10 lg:flex-row lg:items-center lg:justify-between"
         >
           <h2 className="max-w-2xl font-display text-[clamp(1.8rem,3.2vw,2.8rem)] font-extrabold leading-[1.08] tracking-[-0.04em]">
-            Le plus simple, c’est de voir le résultat.
+            {t(
+              "Le plus simple, c’est de voir le résultat.",
+              "The simplest thing is to see the result.",
+            )}
           </h2>
           <Link
             to="/demo-gratuite"
             className="inline-flex min-h-13 shrink-0 items-center justify-center gap-2 rounded-full bg-[#102b23] px-7 text-sm font-extrabold text-white transition hover:bg-[#18483a]"
             data-cta="inclus-demo"
           >
-            Recevoir ma démo gratuite <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            {t("Recevoir ma démo gratuite", "Get my free demo")}{" "}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </section>

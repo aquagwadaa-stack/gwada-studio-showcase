@@ -19,6 +19,7 @@ const pagesWithForm = [
   "/creation-site-internet-",
   "/site-internet-",
   "/site-commandes-noel",
+  "/rendez-vous",
 ];
 
 export function WhatsAppFloat() {
@@ -30,7 +31,8 @@ export function WhatsAppFloat() {
     setFormulaireDepasse(false);
     if (!pageAvecFormulaire) return;
     const update = () => {
-      const formulaire = document.getElementById("demande");
+      const formulaire =
+        document.getElementById("demande") ?? document.getElementById("reservation");
       const bas = formulaire
         ? formulaire.getBoundingClientRect().bottom
         : window.innerHeight * 1.5 - window.scrollY;

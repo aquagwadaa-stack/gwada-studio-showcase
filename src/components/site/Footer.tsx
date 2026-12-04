@@ -9,6 +9,7 @@ const studioLinks = [
   { to: "/location-site-internet", label: "Location de site" },
   { to: "/ce-qui-est-inclus", label: "Ce qui est inclus" },
   { to: "/demo-gratuite", label: "Démo gratuite" },
+  { to: "/rendez-vous", label: "Prendre rendez-vous" },
   { to: "/contact", label: "Contact" },
 ] as const;
 

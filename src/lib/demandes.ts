@@ -49,7 +49,8 @@ async function enregistrer(demande: Demande) {
   return reponse.ok;
 }
 
-async function prevenirParEmail(demande: Demande) {
+/** Prévient le studio par e-mail, sans rien enregistrer (aussi utilisé pour les rendez-vous). */
+export async function prevenirParEmail(demande: Pick<Demande, "sujet" | "email" | "details">) {
   if (!cleEmail) return false;
   const reponse = await appel("https://api.web3forms.com/submit", {
     method: "POST",

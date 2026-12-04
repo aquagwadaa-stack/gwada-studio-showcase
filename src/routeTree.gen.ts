@@ -18,6 +18,7 @@ import { Route as SiteInternetLocationSaisonniereRouteImport } from './routes/si
 import { Route as SiteInternetCommerceAntillaisRouteImport } from './routes/site-internet-commerce-antillais'
 import { Route as SiteInternetArtisanRouteImport } from './routes/site-internet-artisan'
 import { Route as SiteCommandesNoelRouteImport } from './routes/site-commandes-noel'
+import { Route as RendezVousRouteImport } from './routes/rendez-vous'
 import { Route as ReferencementGoogleIaRouteImport } from './routes/referencement-google-ia'
 import { Route as RealisationsRouteImport } from './routes/realisations'
 import { Route as OutilsMetierRouteImport } from './routes/outils-metier'
@@ -34,6 +35,7 @@ import { Route as CeQuiEstInclusRouteImport } from './routes/ce-qui-est-inclus'
 import { Route as CartesNfcRouteImport } from './routes/cartes-nfc'
 import { Route as AutomatisationIaRouteImport } from './routes/automatisation-ia'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRendezVousRouteImport } from './routes/admin.rendez-vous'
 import { Route as AdminNfcRouteImport } from './routes/admin.nfc'
 import { Route as AdminDemandesRouteImport } from './routes/admin.demandes'
 import { Route as ACodeRouteImport } from './routes/a.$code'
@@ -85,6 +87,11 @@ const SiteInternetArtisanRoute = SiteInternetArtisanRouteImport.update({
 const SiteCommandesNoelRoute = SiteCommandesNoelRouteImport.update({
   id: '/site-commandes-noel',
   path: '/site-commandes-noel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RendezVousRoute = RendezVousRouteImport.update({
+  id: '/rendez-vous',
+  path: '/rendez-vous',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ReferencementGoogleIaRoute = ReferencementGoogleIaRouteImport.update({
@@ -169,6 +176,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRendezVousRoute = AdminRendezVousRouteImport.update({
+  id: '/admin/rendez-vous',
+  path: '/admin/rendez-vous',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminNfcRoute = AdminNfcRouteImport.update({
   id: '/admin/nfc',
   path: '/admin/nfc',
@@ -207,6 +219,7 @@ export interface FileRoutesByFullPath {
   '/outils-metier': typeof OutilsMetierRoute
   '/realisations': typeof RealisationsRoute
   '/referencement-google-ia': typeof ReferencementGoogleIaRoute
+  '/rendez-vous': typeof RendezVousRoute
   '/site-commandes-noel': typeof SiteCommandesNoelRoute
   '/site-internet-artisan': typeof SiteInternetArtisanRoute
   '/site-internet-commerce-antillais': typeof SiteInternetCommerceAntillaisRoute
@@ -219,6 +232,7 @@ export interface FileRoutesByFullPath {
   '/a/$code': typeof ACodeRoute
   '/admin/demandes': typeof AdminDemandesRoute
   '/admin/nfc': typeof AdminNfcRoute
+  '/admin/rendez-vous': typeof AdminRendezVousRoute
   '/api/places/search': typeof ApiPlacesSearchRoute
 }
 export interface FileRoutesByTo {
@@ -238,6 +252,7 @@ export interface FileRoutesByTo {
   '/outils-metier': typeof OutilsMetierRoute
   '/realisations': typeof RealisationsRoute
   '/referencement-google-ia': typeof ReferencementGoogleIaRoute
+  '/rendez-vous': typeof RendezVousRoute
   '/site-commandes-noel': typeof SiteCommandesNoelRoute
   '/site-internet-artisan': typeof SiteInternetArtisanRoute
   '/site-internet-commerce-antillais': typeof SiteInternetCommerceAntillaisRoute
@@ -250,6 +265,7 @@ export interface FileRoutesByTo {
   '/a/$code': typeof ACodeRoute
   '/admin/demandes': typeof AdminDemandesRoute
   '/admin/nfc': typeof AdminNfcRoute
+  '/admin/rendez-vous': typeof AdminRendezVousRoute
   '/api/places/search': typeof ApiPlacesSearchRoute
 }
 export interface FileRoutesById {
@@ -270,6 +286,7 @@ export interface FileRoutesById {
   '/outils-metier': typeof OutilsMetierRoute
   '/realisations': typeof RealisationsRoute
   '/referencement-google-ia': typeof ReferencementGoogleIaRoute
+  '/rendez-vous': typeof RendezVousRoute
   '/site-commandes-noel': typeof SiteCommandesNoelRoute
   '/site-internet-artisan': typeof SiteInternetArtisanRoute
   '/site-internet-commerce-antillais': typeof SiteInternetCommerceAntillaisRoute
@@ -282,6 +299,7 @@ export interface FileRoutesById {
   '/a/$code': typeof ACodeRoute
   '/admin/demandes': typeof AdminDemandesRoute
   '/admin/nfc': typeof AdminNfcRoute
+  '/admin/rendez-vous': typeof AdminRendezVousRoute
   '/api/places/search': typeof ApiPlacesSearchRoute
 }
 export interface FileRouteTypes {
@@ -303,6 +321,7 @@ export interface FileRouteTypes {
     | '/outils-metier'
     | '/realisations'
     | '/referencement-google-ia'
+    | '/rendez-vous'
     | '/site-commandes-noel'
     | '/site-internet-artisan'
     | '/site-internet-commerce-antillais'
@@ -315,6 +334,7 @@ export interface FileRouteTypes {
     | '/a/$code'
     | '/admin/demandes'
     | '/admin/nfc'
+    | '/admin/rendez-vous'
     | '/api/places/search'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -334,6 +354,7 @@ export interface FileRouteTypes {
     | '/outils-metier'
     | '/realisations'
     | '/referencement-google-ia'
+    | '/rendez-vous'
     | '/site-commandes-noel'
     | '/site-internet-artisan'
     | '/site-internet-commerce-antillais'
@@ -346,6 +367,7 @@ export interface FileRouteTypes {
     | '/a/$code'
     | '/admin/demandes'
     | '/admin/nfc'
+    | '/admin/rendez-vous'
     | '/api/places/search'
   id:
     | '__root__'
@@ -365,6 +387,7 @@ export interface FileRouteTypes {
     | '/outils-metier'
     | '/realisations'
     | '/referencement-google-ia'
+    | '/rendez-vous'
     | '/site-commandes-noel'
     | '/site-internet-artisan'
     | '/site-internet-commerce-antillais'
@@ -377,6 +400,7 @@ export interface FileRouteTypes {
     | '/a/$code'
     | '/admin/demandes'
     | '/admin/nfc'
+    | '/admin/rendez-vous'
     | '/api/places/search'
   fileRoutesById: FileRoutesById
 }
@@ -397,6 +421,7 @@ export interface RootRouteChildren {
   OutilsMetierRoute: typeof OutilsMetierRoute
   RealisationsRoute: typeof RealisationsRoute
   ReferencementGoogleIaRoute: typeof ReferencementGoogleIaRoute
+  RendezVousRoute: typeof RendezVousRoute
   SiteCommandesNoelRoute: typeof SiteCommandesNoelRoute
   SiteInternetArtisanRoute: typeof SiteInternetArtisanRoute
   SiteInternetCommerceAntillaisRoute: typeof SiteInternetCommerceAntillaisRoute
@@ -409,6 +434,7 @@ export interface RootRouteChildren {
   ACodeRoute: typeof ACodeRoute
   AdminDemandesRoute: typeof AdminDemandesRoute
   AdminNfcRoute: typeof AdminNfcRoute
+  AdminRendezVousRoute: typeof AdminRendezVousRoute
   ApiPlacesSearchRoute: typeof ApiPlacesSearchRoute
 }
 
@@ -475,6 +501,13 @@ declare module '@tanstack/react-router' {
       path: '/site-commandes-noel'
       fullPath: '/site-commandes-noel'
       preLoaderRoute: typeof SiteCommandesNoelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rendez-vous': {
+      id: '/rendez-vous'
+      path: '/rendez-vous'
+      fullPath: '/rendez-vous'
+      preLoaderRoute: typeof RendezVousRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/referencement-google-ia': {
@@ -589,6 +622,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/rendez-vous': {
+      id: '/admin/rendez-vous'
+      path: '/admin/rendez-vous'
+      fullPath: '/admin/rendez-vous'
+      preLoaderRoute: typeof AdminRendezVousRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/nfc': {
       id: '/admin/nfc'
       path: '/admin/nfc'
@@ -637,6 +677,7 @@ const rootRouteChildren: RootRouteChildren = {
   OutilsMetierRoute: OutilsMetierRoute,
   RealisationsRoute: RealisationsRoute,
   ReferencementGoogleIaRoute: ReferencementGoogleIaRoute,
+  RendezVousRoute: RendezVousRoute,
   SiteCommandesNoelRoute: SiteCommandesNoelRoute,
   SiteInternetArtisanRoute: SiteInternetArtisanRoute,
   SiteInternetCommerceAntillaisRoute: SiteInternetCommerceAntillaisRoute,
@@ -649,6 +690,7 @@ const rootRouteChildren: RootRouteChildren = {
   ACodeRoute: ACodeRoute,
   AdminDemandesRoute: AdminDemandesRoute,
   AdminNfcRoute: AdminNfcRoute,
+  AdminRendezVousRoute: AdminRendezVousRoute,
   ApiPlacesSearchRoute: ApiPlacesSearchRoute,
 }
 export const routeTree = rootRouteImport

@@ -88,7 +88,7 @@ export function AdminOnglets() {
   return (
     <nav
       aria-label="Espace administrateur"
-      className="mt-3 grid grid-cols-2 gap-2 text-xs font-bold"
+      className="mt-3 grid grid-cols-3 gap-2 text-xs font-bold"
     >
       <Link
         to="/admin/demandes"
@@ -97,6 +97,14 @@ export function AdminOnglets() {
         className="rounded-full py-2 text-center"
       >
         Demandes
+      </Link>
+      <Link
+        to="/admin/rendez-vous"
+        activeProps={ongletActif}
+        inactiveProps={ongletInactif}
+        className="rounded-full py-2 text-center"
+      >
+        Rendez-vous
       </Link>
       <Link
         to="/admin/nfc"

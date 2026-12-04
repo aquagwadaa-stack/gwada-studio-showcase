@@ -83,12 +83,154 @@ export type Database = {
         }
         Relationships: []
       }
+      rdv_fermetures: {
+        Row: {
+          ajoute_le: string
+          jour: string
+          note: string | null
+        }
+        Insert: {
+          ajoute_le?: string
+          jour: string
+          note?: string | null
+        }
+        Update: {
+          ajoute_le?: string
+          jour?: string
+          note?: string | null
+        }
+        Relationships: []
+      }
+      rdv_horaires: {
+        Row: {
+          debut: string
+          fin: string
+          id: string
+          jour: number
+        }
+        Insert: {
+          debut: string
+          fin: string
+          id?: string
+          jour: number
+        }
+        Update: {
+          debut?: string
+          fin?: string
+          id?: string
+          jour?: number
+        }
+        Relationships: []
+      }
+      rdv_reglages: {
+        Row: {
+          delai_minimum_heures: number
+          duree_minutes: number
+          horizon_jours: number
+          id: boolean
+          lien_visio: string | null
+          modifie_le: string
+        }
+        Insert: {
+          delai_minimum_heures?: number
+          duree_minutes?: number
+          horizon_jours?: number
+          id?: boolean
+          lien_visio?: string | null
+          modifie_le?: string
+        }
+        Update: {
+          delai_minimum_heures?: number
+          duree_minutes?: number
+          horizon_jours?: number
+          id?: boolean
+          lien_visio?: string | null
+          modifie_le?: string
+        }
+        Relationships: []
+      }
+      rendez_vous: {
+        Row: {
+          cree_le: string
+          debut: string
+          email: string | null
+          entreprise: string | null
+          fin: string
+          fuseau: string | null
+          id: string
+          langue: string
+          message: string | null
+          mode: string
+          nom: string
+          objet: string
+          source: string | null
+          statut: string
+          telephone: string | null
+        }
+        Insert: {
+          cree_le?: string
+          debut: string
+          email?: string | null
+          entreprise?: string | null
+          fin: string
+          fuseau?: string | null
+          id?: string
+          langue?: string
+          message?: string | null
+          mode: string
+          nom: string
+          objet: string
+          source?: string | null
+          statut?: string
+          telephone?: string | null
+        }
+        Update: {
+          cree_le?: string
+          debut?: string
+          email?: string | null
+          entreprise?: string | null
+          fin?: string
+          fuseau?: string | null
+          id?: string
+          langue?: string
+          message?: string | null
+          mode?: string
+          nom?: string
+          objet?: string
+          source?: string | null
+          statut?: string
+          telephone?: string | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      rdv_creneaux_libres: {
+        Args: never
+        Returns: {
+          debut: string
+          fin: string
+        }[]
+      }
+      rdv_reserver: {
+        Args: {
+          p_debut: string
+          p_email?: string
+          p_entreprise?: string
+          p_fuseau?: string
+          p_langue?: string
+          p_message?: string
+          p_mode: string
+          p_nom: string
+          p_objet: string
+          p_source?: string
+          p_telephone?: string
+        }
+        Returns: Json
+      }
     }
     Enums: {
       [_ in never]: never

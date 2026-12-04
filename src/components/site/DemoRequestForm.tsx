@@ -125,6 +125,17 @@ export function DemoRequestForm({ defaultSource = "site" }: { defaultSource?: st
         >
           <WhatsAppIcon /> Continuer sur WhatsApp
         </a>
+        <p className="mt-5 text-[13px] text-white/55">
+          Envie d’en parler de vive voix ?{" "}
+          <Link
+            to="/rendez-vous"
+            search={{ src: "demo-merci" }}
+            className="font-bold text-[#54d7c8] underline-offset-2 hover:underline"
+            data-cta="demo-success-rendez-vous"
+          >
+            Choisissez un créneau
+          </Link>
+        </p>
       </div>
     );
   }
@@ -265,6 +276,18 @@ export function DemoRequestForm({ defaultSource = "site" }: { defaultSource?: st
       >
         <WhatsAppIcon /> Plutôt sur WhatsApp
       </a>
+
+      <p className="mt-3 text-center text-xs text-white/60">
+        Vous préférez en parler de vive voix ?{" "}
+        <Link
+          to="/rendez-vous"
+          search={{ src: "demo" }}
+          className="font-bold text-[#54d7c8] underline-offset-2 hover:underline"
+          data-cta="demo-rendez-vous"
+        >
+          Réserver un appel ou une visio
+        </Link>
+      </p>
 
       <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-white/60">
         <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" />

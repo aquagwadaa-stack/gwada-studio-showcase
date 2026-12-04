@@ -10,6 +10,7 @@ import {
   Send,
   ShieldCheck,
 } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 
 import { contactInfo } from "@/lib/contact-info";
@@ -173,6 +174,17 @@ export function ProjectBriefForm() {
           <p className="mt-4 text-sm leading-relaxed text-white/55">
             Je regarde votre activité et votre besoin, puis je vous recontacte personnellement, sur
             WhatsApp ou par téléphone, au {brief.phone}.
+          </p>
+          <p className="mt-4 text-[13px] text-white/55">
+            Envie d’en parler de vive voix ?{" "}
+            <Link
+              to="/rendez-vous"
+              search={{ src: "contact-merci" }}
+              className="font-bold text-[#54d7c8] underline-offset-2 hover:underline"
+              data-cta="contact-success-rendez-vous"
+            >
+              Choisissez un créneau
+            </Link>
           </p>
           <button
             type="button"

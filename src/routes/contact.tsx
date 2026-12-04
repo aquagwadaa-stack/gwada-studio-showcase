@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Mail, MapPin, Phone, Sparkles } from "lucide-react";
+import { CalendarClock, Mail, MapPin, Phone, Sparkles } from "lucide-react";
 import { ProjectBriefForm } from "@/components/site/ProjectBriefForm";
 import { WhatsAppIcon } from "@/components/site/WhatsApp";
 import { rise } from "@/components/site/Motion";
@@ -46,6 +46,15 @@ function ContactPage() {
               >
                 <Sparkles className="h-4 w-4 text-[#54d7c8]" />
                 Voir votre site avant de payer : démo gratuite
+              </Link>
+              <Link
+                to="/rendez-vous"
+                search={{ src: "contact" }}
+                className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.025] px-5 py-4 text-sm font-bold text-white/70 transition hover:border-white/25 hover:text-white"
+                data-cta="contact-rendez-vous"
+              >
+                <CalendarClock className="h-4 w-4 text-[#54d7c8]" />
+                Réserver un appel ou une visio Zoom
               </Link>
               <a
                 href={whatsappLink("Bonjour, ")}

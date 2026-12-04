@@ -15,6 +15,13 @@
       "when": 1790439752201,
       "tag": "0001_restrict_nfc_cards_public_policy",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796402875601,
+      "tag": "0002_rendez_vous",
+      "breakpoints": true
     }
   ]
 }
